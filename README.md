@@ -6,8 +6,8 @@
 
 Tworzę i rozwijam narzędzia, które mają ułatwiać codzienną pracę z infrastrukturą IT. Jeśli korzystasz z tego skryptu i uznajesz go za przydatny, możesz wesprzeć jego dalszy rozwój, stawiając mi kawę. Każde wsparcie pomaga mi ulepszać istniejące rozwiązania i tworzyć kolejne. Dziękuję!
 
-<p align="center"><img src="docs/qr-code.png" alt="Kod QR do wsparcia projektu (Kup mi kawę)" width="150"><br><sub>Zeskanuj kod QR telefonem, aby postawić mi kawę.</sub>
-<a href="https://buymeacoffee.com/jakubstepien">buy me a coffe!</a></p>
+<p align="center"><img src="docs/qr-code.png" alt="Kod QR do wsparcia projektu (Kup mi kawę)" width="150"><br><sub>Zeskanuj kod QR telefonem, aby postawić mi kawę lub otwórz stronę:</sub><br>
+<a href="https://buymeacoffee.com/jakubstepien">Wesprzyj!</a></p>
 </div>
 
 Skrypt `autoupdate.ps1` aktualizuje program **Comarch ERP Optima** na wielu komputerach (stacjach roboczych) jednocześnie, zdalnie, bez siedzenia przy każdym z nich. Uruchamiasz go na jednym komputerze (**serwerze**), a on sam: budzi komputery, kopiuje instalator, zamyka Optimę, instaluje nową wersję i na końcu sprawdza, czy aktualizacja się udała.
