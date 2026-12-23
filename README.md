@@ -48,7 +48,7 @@ Skrypt pracuje w czterech fazach:
 
 - Windows z **PowerShell 5.1** (to standardowy „Windows PowerShell” w Windows 10/11 i Windows Server) – nie potrzebujesz niczego instalować.
 - Konto z **uprawnieniami administratora** i PowerShell uruchomiony „jako administrator”.
-- Pliki: `autoupdate.ps1`, `config.yaml`, opcjonalnie `setup.ini` (wszystkie w jednym folderze).
+- Pliki: `autoupdate.ps1`, `functions.psm1` (moduł z funkcjami pomocniczymi, musi leżeć obok skryptu), `config.yaml`, opcjonalnie `setup.ini` – wszystkie w jednym folderze.
 - Plik instalatora Optimy (SFX), pobrany od Comarch.
 - Paczka MSI programu 7-Zip (potrzebna do rozpakowania instalatora na hostach, jeśli go tam nie ma).
 - Sieć: serwer musi „widzieć” hosty na porcie **5985** i (dla budzenia) być w **tej samej podsieci** co hosty.
@@ -75,6 +75,7 @@ Przykładowy układ (możesz użyć innych folderów, trzeba wtedy odpowiednio z
 ```
 D:\Scripts\optima_update\
     autoupdate.ps1
+    functions.psm1
     config.yaml
     setup.ini            (opcjonalny)
 D:\INSTALL\Optima\
@@ -95,7 +96,7 @@ Pliki pobrane z internetu lub z innego komputera Windows blokuje. Wpisz:
 
 ```powershell
 cd D:\Scripts\optima_update
-Unblock-File .\autoupdate.ps1, .\config.yaml
+Unblock-File .\autoupdate.ps1, .\functions.psm1, .\config.yaml
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 ```
 
@@ -363,6 +364,7 @@ Na **hoście**, w folderze roboczym: `optima_msi.log` (log instalatora) i `7zip_
 | Objaw / komunikat | Przyczyna i rozwiązanie |
 |---|---|
 | Błąd o wyłączonym wykonywaniu skryptów | Wykonaj krok 3.3 (`Set-ExecutionPolicy -Scope Process ...`). |
+| Błąd `Import-Module` / `functions.psm1` | Plik `functions.psm1` nie leży obok `autoupdate.ps1` albo jest zablokowany. Skopiuj go do folderu skryptu i wykonaj krok 3.3. |
 | `Nie znaleziono pliku konfiguracyjnego` | Uruchamiasz skrypt z innego folderu. Wejdź do folderu ze skryptem albo podaj `-ConfigPath`. |
 | `Nieprawidłowa konfiguracja ... nieznany klucz '...'` | Literówka w kluczu w `config.yaml`. Komunikat podaje numer linii lub nazwę klucza. |
 | `... niezamknięty apostrof`, `tabulatory są niedozwolone` | Błąd formatu YAML: popraw apostrofy lub zamień tabulatory na spacje. |
@@ -413,7 +415,7 @@ Nie. Zrób ją samodzielnie przed aktualizacją.
 - Skrypt jest przygotowany głównie do **aktualizacji** istniejących instalacji. Przy świeżej instalacji bez `setup.ini` (klucze: biuletyn Comarch OPT059) instalator może nie wybrać żadnych modułów.
 - Instalacja przez zadanie Harmonogramu na koncie `user` została sprawdzona na trzech hostach (aktualizacja do 2027.1.1.7636 zakończona powodzeniem). **Końcowe sprawdzenie wersji (faza 4), wskaźnik postępu z kropkami i polskie komunikaty dodano już po tym teście** – pierwszy przebieg po aktualizacji skryptu potraktuj jako test na jednym hoście.
 - Skrypt nie restartuje hostów i nie robi kopii zapasowych.
-- Pliki `autoupdate.ps1` i `config.yaml` mają kodowanie **UTF-8** (skrypt z BOM). Edytując je, zachowaj to kodowanie.
+- Pliki `autoupdate.ps1`, `functions.psm1` i `config.yaml` mają kodowanie **UTF-8** (skrypt i moduł z BOM). Edytując je, zachowaj to kodowanie.
 
 ---
 
