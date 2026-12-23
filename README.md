@@ -12,7 +12,7 @@ Tworzę i rozwijam narzędzia, które mają ułatwiać codzienną pracę z infra
 
 Skrypt `autoupdate.ps1` aktualizuje program **Comarch ERP Optima** na wielu komputerach (stacjach roboczych) jednocześnie, zdalnie, bez siedzenia przy każdym z nich. Uruchamiasz go na jednym komputerze (**serwerze**), a on sam: budzi komputery, kopiuje instalator, zamyka Optimę, instaluje nową wersję i na końcu sprawdza, czy aktualizacja się udała.
 
-Ta instrukcja jest dla osoby, która robi to pierwszy raz. Idź po kolei – każdy krok ma polecenie do skopiowania i opis, jak sprawdzić, że się udał.
+Ta instrukcja jest dla osoby bez doświadczenia, która robi to pierwszy raz. Idź po kolei – każdy krok ma polecenie do skopiowania i opis, jak sprawdzić, że się udał.
 
 [TOC]
 
