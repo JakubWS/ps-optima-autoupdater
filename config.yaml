@@ -1,0 +1,77 @@
+# Konfiguracja autoupdate.ps1 (zdalna aktualizacja Comarch ERP Optima).
+#
+# autoupdate.ps1 czyta ten plik wbudowanym parserem (bez modułów PowerShell), który
+# obsługuje tylko ten podzbiór YAML:
+#   klucz: wartość               wartość pojedyncza
+#   klucz: ['a', 'b']            lista w jednej linii (wartości nie mogą zawierać przecinków)
+#   klucz:                       lista blokowa; elementy "  - wartość" lub mapy "  - k: v" + "    k: v"
+# Ścieżki i inne wartości ujmuj w POJEDYNCZE apostrofy: są brane dosłownie (łącznie z odwrotnymi ukośnikami)
+# i pozostają poprawnym YAML dla innych narzędzi. Ścieżki względne liczone są od folderu tego pliku.
+# Nigdy nie wpisuj tu haseł ani tokenów.
+
+# Folder tworzony na dysku D:\ hosta (lub C:\, jeśli nie ma D:) na instalator, rozpakowane pliki i logi.
+# DEDYKOWANY temu skryptowi: jego uprawnienia są resetowane do SYSTEM + Administratorzy, a zawartość
+# jest usuwana, gdy pojawi się inna wersja instalatora. Tylko litery, cyfry, '_' i '-'.
+target_folder_name: 'optima_update'
+
+# Bootstrapper InstallAware wewnątrz rozpakowanego SFX. Plik .msi obok to tylko wrapper
+# (uruchomienie go bezpośrednio pomija InstallFiles), więc trzeba użyć pliku .exe.
+bootstrapper_file_name: 'InstalatorComarchERPOptima.exe'
+
+# Opcjonalny plik sterujący instalacją nienadzorowaną Comarch (klucze: biuletyn Comarch OPT059). Jeśli plik
+# istnieje, na czas instalacji jest kładziony obok bootstrappera. Zostaw pustą wartość
+# lub usuń klucz, aby uruchamiać bez niego.
+# UWAGA: log instalatora (/l=) zrzuca wszystkie zmienne InstallAware, więc wartości z setup.ini
+# (np. hasło SQL) mogą trafić do logu na hoście i do pobranego folderu logs\.
+setup_ini: 'setup.ini'
+
+# Dodatkowe argumenty bootstrappera (zmienne InstallAware NAZWA=WARTOŚĆ), dopisywane po "/s /l=<log>".
+# Sprawdzone na hoście 122 (aktualizacja 2027.0.1 -> 2027.1.1). Bez spacji w wartościach, nigdy sekrety:
+# linie poleceń są rejestrowane przez Defendera.
+installer_extra_args: ['MODIFY=FALSE', 'INSTALLTYPE=Upgrade']
+
+# Konto, na którym działa instalator. Bootstrapper jest uruchamiany przez jednorazowe zadanie Harmonogramu
+# na hoście (rejestrowane, uruchamiane i usuwane przez skrypt), bo uruchomiony z WinRM lub WMI kończy się
+# po ~1 s bez instalowania czegokolwiek (pusta sekcja <myah> w jego logu).
+#   'user'   - konto admina z WinRM, logowanie S4U (hasło nie jest zapisywane, bez pulpitu). Najbliższe
+#              ręcznemu uruchomieniu z konsoli admina. Domyślne.
+#   'system' - LocalSystem. Spróbuj, jeśli 'user' nie działa.
+installer_run_as: 'user'
+
+# Twardy limit czasu przebiegu instalatora w sekundach. Ukrytych okien Windows Installera nie da się
+# nigdy potwierdzić przez WinRM, więc po tym czasie drzewo procesów instalatora jest zabijane.
+install_timeout_seconds: 3600
+
+# Zainstalowany plik wykonywalny Optimy, używany do sprawdzenia wersji przed i po aktualizacji.
+# Każdy proces działający z jego folderu jest zatrzymywany przed aktualizacją, więc nazwa folderu musi
+# zawierać "Optima" (sprawdzane na starcie).
+optima_exe_path: 'C:\Program Files\Comarch ERP Optima\Comarch OPT!MA.exe'
+
+# Zanim Optima zostanie zamknięta na czas aktualizacji, zalogowani użytkownicy dostają ten komunikat (msg.exe, wszystkie sesje)
+# i tyle sekund na zapisanie pracy. 0 = zamknięcie bez ostrzeżenia.
+close_optima_warning_seconds: 120
+close_optima_warning_message: 'Za 2 minuty Comarch ERP Optima zostanie zamknięta z powodu aktualizacji. Zapisz swoją pracę.'
+
+# MSI 7-Zip kopiowany na hosty bez 7-Zip (potrzebny do rozpakowania SFX)
+seven_zip_msi_source: 'D:\INSTALL\7-zip\7z920-x64.msi'
+
+# Domyślny cel w Menedżerze poświadczeń Windows (nadpisanie dla hosta: cred_target)
+credential_target: 'optima_upgrade'
+
+# WinRM / Wake-on-LAN
+winrm_port: 5985                # 5985 (HTTP) lub 5986 (HTTPS: wymaga certyfikatu ważnego dla nazwy hosta)
+poll_interval_seconds: 5       # odstęp między sprawdzeniami po wybudzeniu
+max_retries: 3                 # 3 * 5 s = 15 sekund limitu wybudzania na host
+broadcast_address: '192.168.1.255'
+trusted_hosts_pattern: '192.168.1.*'
+
+# Lokalny folder na pobrane logi instalatora
+local_log_dir: 'logs'
+
+# Hosty docelowe: name (IP lub nazwa), mac (dla Wake-on-LAN), opcjonalnie cred_target
+hosts:
+  - name: '192.168.1.101'
+    mac: 'AA-BB-CC-00-11-22'
+  - name: '192.168.1.102'
+    mac: 'AA:BB:CC:00:11:33'
+    cred_target: 'optima_upgrade_102'   # optional: separate login/password for this host

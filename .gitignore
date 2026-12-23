@@ -1,0 +1,6 @@
+# Logs and local files that must not be published
+logs/
+*.log
+*_msi_nosource.txt
+config_test*.yaml
+setup.ini
