@@ -1,4 +1,9 @@
-﻿param (
+﻿# autoupdate.ps1 - zdalna, równoległa aktualizacja Comarch ERP Optima przez WinRM
+# Copyright (c) 2026 Jakub Stępień
+# Licencja: MIT (pełny tekst w pliku LICENSE) | SPDX-License-Identifier: MIT
+# Oprogramowanie jest dostarczane "tak jak jest", bez żadnej gwarancji (patrz LICENSE).
+
+param (
     [Parameter(Mandatory = $true, Position = 0)]
     [string]$SourceExe,
 

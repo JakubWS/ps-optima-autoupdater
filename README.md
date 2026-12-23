@@ -14,6 +14,8 @@ Skrypt `autoupdate.ps1` aktualizuje program **Comarch ERP Optima** na wielu komp
 
 Ta instrukcja jest dla osoby bez doświadczenia, która robi to pierwszy raz. Idź po kolei – każdy krok ma polecenie do skopiowania i opis, jak sprawdzić, że się udał.
 
+**Licencja:** MIT – szczegóły w rozdziale 13.
+
 [TOC]
 
 ---
@@ -412,3 +414,13 @@ Nie. Zrób ją samodzielnie przed aktualizacją.
 - Instalacja przez zadanie Harmonogramu na koncie `user` została sprawdzona na trzech hostach (aktualizacja do 2027.1.1.7636 zakończona powodzeniem). **Końcowe sprawdzenie wersji (faza 4), wskaźnik postępu z kropkami i polskie komunikaty dodano już po tym teście** – pierwszy przebieg po aktualizacji skryptu potraktuj jako test na jednym hoście.
 - Skrypt nie restartuje hostów i nie robi kopii zapasowych.
 - Pliki `autoupdate.ps1` i `config.yaml` mają kodowanie **UTF-8** (skrypt z BOM). Edytując je, zachowaj to kodowanie.
+
+---
+
+## 13. Licencja
+
+Skrypt `autoupdate.ps1`, przykładowy plik konfiguracyjny i ta dokumentacja są udostępniane na **licencji MIT**. Pełny, wiążący tekst znajduje się w pliku [LICENSE](LICENSE).
+
+W skrócie: możesz swobodnie używać, kopiować, modyfikować i rozpowszechniać to oprogramowanie, także komercyjnie, pod warunkiem zachowania informacji o prawach autorskich i treści licencji. Oprogramowanie jest dostarczane „tak jak jest”, **bez jakiejkolwiek gwarancji** – autor nie odpowiada za szkody wynikające z jego użycia. Przed użyciem na wielu komputerach sprawdź je na jednym (rozdział 6).
+
+Licencja dotyczy wyłącznie tego narzędzia. Comarch ERP Optima i jej instalator są własnością firmy Comarch i podlegają jej warunkom. Narzędzie jest nieoficjalne i nie jest związane z firmą Comarch.
